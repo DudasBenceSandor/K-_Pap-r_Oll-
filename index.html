@@ -3,20 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/css/style.css">
     <title>Kő Papír Olló</title>
 </head>
 <body>
     <div id="container">
         <div id="bejelenkezes">
-            <input type="name" name="name" id="bejelenkezesNev">
-            <input type="email" name="email" id="bejelenkezesEmail">
+            <input type="name" name="name" id="bejelenkezesNev" placeholder="Név">
+            <input type="email" name="email" id="bejelenkezesEmail" placeholder="Email">
             <input type="button" value="Bejelenkezes" id="bejelenkezesGomb">
+            <p id="bejelenkezesHiba"></p>
+            <a href="#" id="valtasR">Regisztráció</a>
         </div>
         <div id="regisztracio">
-            <input type="name" name="name" id="regisztracioNev">
-            <input type="email" name="email" id="regisztracioEmail1">
-            <input type="email" name="email" id="regisztracioEmail2">
+            <input type="name" name="name" id="regisztracioNev" placeholder="Név">
+            <input type="email" name="email" id="regisztracioEmail1" placeholder="Email">
+            <input type="email" name="email" id="regisztracioEmail2" placeholder="Email-újra">
             <input type="button" value="Regisztráció" id="regisztracioGomb">
+            <a href="#" id="valtasB">Bejelenkezés</a>
         </div>
         <div id="jatekter">
             <h1>Kő Papír Olló</h1>
@@ -39,5 +43,6 @@
             <input type="button" value="Újraindítás">
         </div>
     </div>
+    <script src="/javascript/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,169 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f2f7f1;
+    color: #222;
+    text-align: center;
+}
+
+#container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 100vh;
+    border: 5px solid #35A929;
+}
+
+#bejelenkezes, #regisztracio {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    min-height: 100vh;
+    width: 20%;
+    min-width: 250px;
+    margin: 0 auto;
+    gap: 5px;
+}
+
+input {
+    padding: 10px 12px;
+    font-size: 1rem;
+    text-align: center;
+    border: 2px solid #ccc;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus {
+    border-color: #35A929;
+}
+
+input[type="button"] {
+    background-color: #35A929;
+    color: white;
+    font-weight: bold;
+    border-color: #35A929;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+input[type="button"]:hover {
+    background-color: #2b8a21;
+}
+
+#jatekter {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    color: #35A929;
+    font-size: 2.5rem;
+}
+
+#jatekos, #ellenfel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 15px;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+#jatekos > h2, #ellenfel > h2 {
+    flex-basis: 100%;
+}
+
+#jatekos > a, #ellenfel > a {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+img {
+    width: 150px;
+    display: block;
+    margin: 0 auto;
+}
+
+#jatekos > a > img {
+    border: 2px solid transparent;
+    border-radius: 10px;
+    transition: transform 1s, border-color 1s;
+}
+
+#jatekos > a > img:hover {
+    transform: scale(1.1);
+    border-color: red;
+}
+
+#ellenfel > a {
+    cursor: default;
+}
+
+#pontszamlalo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    font-size: 1.5rem;
+}
+
+#jatekosPont {
+    color: #35A929;
+}
+
+#ellenfelPont {
+    color: #d32f2f;
+}
+
+#jatekter > input[type="button"] {
+    padding: 10px 30px;
+}
+
+.rejtett {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    #bejelenkezes, #regisztracio {
+        width: 80%;
+    }
+
+    img {
+        width: 90px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+}
