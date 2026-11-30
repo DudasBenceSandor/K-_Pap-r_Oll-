@@ -155,3 +155,23 @@ function jatek()
         gombokLetiltasa()
     }
 }
+
+const ujra = document.getElementById("ujra")
+
+ujra.addEventListener("click",ujrainditas)
+
+function ujrainditas()
+{
+
+    let jPont = 0
+    let ePont = 0
+
+    jatekosKo.addEventListener("click",jatek)
+    jatekosPapir.addEventListener("click",jatek)
+    jatekosOllo.addEventListener("click",jatek)
+
+    jatekosPont.innerHTML = jatekos +" pontja: "+jPont
+    ellenfelPont.innerHTML = "Ellenfél pontja: "+ePont
+
+
+}
