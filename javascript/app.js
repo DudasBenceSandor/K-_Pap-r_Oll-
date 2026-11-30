@@ -9,6 +9,12 @@ const bejelentkezes = document.getElementById("bejelenkezes")
 const regisztracio = document.getElementById("regisztracio")
 const jatekter = document.getElementById("jatekter")
 
+const ujra = document.getElementById("ujra")
+
+const valtasR = document.getElementById("valtasR")
+
+valtasR.style.visibility = "hidden"
+
 const bejelenkezesGomb = document.getElementById("bejelenkezesGomb")
 
 const regisztracioGomb = document.getElementById("regisztracioGomb")
@@ -23,8 +29,8 @@ jatekosOllo.value = 2
 const vissza = document.getElementById("vissza")
 vissza.style.visibility = "hidden"
 
-bejelentkezes.style.visibility = "hidden"
-bejelentkezes.style.display = "none"
+jatekter.style.visibility = "hidden"
+jatekter.style.display = "none"
 
 regisztracio.style.visibility = "hidden"
 regisztracio.style.display = "none"
@@ -46,13 +52,29 @@ jatekosKo.addEventListener("click",jatek)
 jatekosPapir.addEventListener("click",jatek)
 jatekosOllo.addEventListener("click",jatek)
 
+
+function jatekterMegjelenes()
+{
+    jatekter.style.visibility = "visible"
+    jatekter.style.display = "flex"
+
+    bejelentkezes.style.visibility = "hidden"
+    bejelentkezes.style.display = "none"
+
+}
+
 function Bejelentkezes() {
     const bejelenkezesNev = document.getElementById("bejelenkezesNev").value
     const bejelenkezesEmail = document.getElementById("bejelenkezesEmail").value
+
+    let emailSzeleteles = bejelenkezesEmail.split("@")
+
     const bejelenkezesHiba = document.getElementById("bejelenkezesHiba")
+    bejelenkezesHiba.style.color = "red"
 
 
-        if(bejelenkezesNev == "" && bejelenkezesEmail == "")
+        /* if(bejelenkezesNev == "" && bejelenkezesEmail == "")
+
         {
             bejelenkezesHiba.style.color = "red"
             bejelenkezesHiba.innerHTML = "Nem adtál meg semmilyen adatot!"
@@ -109,7 +131,16 @@ function Bejelentkezes() {
             bejelenkezesHiba.style.color = "red"
             bejelenkezesHiba.innerHTML = "Nem vagy még regisztrálva!"
         }
-    }
+    } */
+
+        if(bejelenkezesNev.length <= 8 || bejelenkezesNev.length < 17)
+        {
+            bejelenkezesHiba.innerHTML = "A név nem lehet 8 karakternél kevesebb vagy 16 karakternél több!"
+        }
+        if(emailSzeleteles[0].length <= 64 || emailSzeleteles[0].length > 3 && emailSzeleteles[1].length <= 253)
+        {
+            bejelenkezesHiba.innerHTML = "Érvénytelen email cím!"
+        }
 } 
 
 function Regisztracio(){
@@ -121,6 +152,11 @@ function gombokLetiltasa()
     jatekosKo.removeEventListener("click",jatek)
     jatekosPapir.removeEventListener("click",jatek)
     jatekosOllo.removeEventListener("click",jatek)
+}
+
+function Ellenfelvalaszt()
+{
+
 }
 
 function jatek()
@@ -146,6 +182,7 @@ function jatek()
     jatekosPont.innerHTML = jatekos +" pontja: "+jPont
     ellenfelPont.innerHTML = "Ellenfél pontja: "+ePont
 
+    ujra.addEventListener("click",ujrainditas)
 
 
     if (jPont == 10){
@@ -159,9 +196,8 @@ function jatek()
     }
 }
 
-const ujra = document.getElementById("ujra")
 
-ujra.addEventListener("click",ujrainditas)
+
 
 function ujrainditas()
 {
