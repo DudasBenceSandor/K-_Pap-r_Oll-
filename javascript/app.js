@@ -20,8 +20,11 @@ jatekosPapir.value = 1
 const jatekosOllo = document.getElementById("jatekosOllo")
 jatekosOllo.value = 2
 
-jatekter.style.visibility = "hidden"
-jatekter.style.display = "none"
+const vissza = document.getElementById("vissza")
+vissza.style.visibility = "hidden"
+
+bejelentkezes.style.visibility = "hidden"
+bejelentkezes.style.display = "none"
 
 regisztracio.style.visibility = "hidden"
 regisztracio.style.display = "none"
@@ -163,8 +166,8 @@ ujra.addEventListener("click",ujrainditas)
 function ujrainditas()
 {
 
-    let jPont = 0
-    let ePont = 0
+    jPont = 0
+    ePont = 0
 
     jatekosKo.addEventListener("click",jatek)
     jatekosPapir.addEventListener("click",jatek)
