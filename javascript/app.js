@@ -26,6 +26,10 @@ jatekosPapir.value = 1
 const jatekosOllo = document.getElementById("jatekosOllo")
 jatekosOllo.value = 2
 
+const ellefelKo = document.getElementById("ellenfelKo")
+const ellefelPapir = document.getElementById("ellenfelPapir")
+const ellenfelOllo = document.getElementById("ellenfelOllo")
+
 const vissza = document.getElementById("vissza")
 vissza.style.visibility = "hidden"
 
@@ -133,14 +137,54 @@ function Bejelentkezes() {
         }
     } */
 
-        if(bejelenkezesNev.length <= 8 || bejelenkezesNev.length < 17)
+        if (bejelenkezesNev == "" && bejelenkezesEmail == "")
+        {
+            bejelenkezesHiba.innerHTML = "Nem adtál meg semmilyen adatot!"
+            return
+        }
+
+        if (bejelenkezesNev == "")
+        {
+            bejelenkezesHiba.innerHTML = "Nem adtál meg felhasználó nevet!"
+            return
+        }
+
+        if (bejelenkezesEmail == "")
+        {
+            bejelenkezesHiba.innerHTML = "Nem adtál meg email címet!"
+            return
+        }
+
+        if (bejelenkezesNev.length < 8 || bejelenkezesNev.length > 16)
         {
             bejelenkezesHiba.innerHTML = "A név nem lehet 8 karakternél kevesebb vagy 16 karakternél több!"
+            return
         }
-        if(emailSzeleteles[0].length <= 64 || emailSzeleteles[0].length > 3 && emailSzeleteles[1].length <= 253)
+
+
+        if (emailSzeleteles.length != 2)
         {
             bejelenkezesHiba.innerHTML = "Érvénytelen email cím!"
+            return
         }
+
+        if (emailSzeleteles[0].length < 3 || emailSzeleteles[0].length > 64 || emailSzeleteles[1].length > 253)
+        {
+            bejelenkezesHiba.innerHTML = "Érvénytelen email cím!"
+            return
+        }
+
+        if (emailSzeleteles[1].indexOf(".") == -1)
+        {
+            bejelenkezesHiba.innerHTML = "Érvénytelen email cím!"
+            return
+        }
+
+        jatekos = bejelenkezesNev
+
+        jatekterMegjelenes()
+
+
 } 
 
 function Regisztracio(){
@@ -154,15 +198,43 @@ function gombokLetiltasa()
     jatekosOllo.removeEventListener("click",jatek)
 }
 
-function Ellenfelvalaszt()
+function Ellenfelmegjelenik(szam)
 {
 
+    switch (szam)
+    {
+        case 0:
+            ellefelKo.classList.add("kijelolt")
+            break;
+        case 1:
+            ellefelPapir.classList.add("kijelolt")
+            break
+        case 2:
+            ellenfelOllo.classList.add("kijelolt")
+            break
+        default:
+            break
+
+    }
+     
+}
+
+function Ellenfeleltunik()
+{
+            ellefelKo.classList.remove("kijelolt")
+
+            ellefelPapir.classList.remove("kijelolt")
+
+            ellenfelOllo.classList.remove("kijelolt")
 }
 
 function jatek()
 {
+    Ellenfeleltunik()
     let valasztott = Number(this.value)
     let Ellenfelvalaszott = Math.floor(Math.random()*3)
+
+    Ellenfelmegjelenik(Ellenfelvalaszott)
 
     if (valasztott == Ellenfelvalaszott)
     {
@@ -201,6 +273,7 @@ function jatek()
 
 function ujrainditas()
 {
+    Ellenfeleltunik()
 
     jPont = 0
     ePont = 0

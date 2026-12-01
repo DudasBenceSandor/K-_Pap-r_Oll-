@@ -126,6 +126,14 @@ img {
     border-color: red;
 }
 
+.kijelolt{
+    transform: scale(1.1);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    border-color: blue;
+    transition: transform 1s, border-color 1s;
+}
+
 #ellenfel > a {
     cursor: default;
 }
