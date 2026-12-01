@@ -7,7 +7,6 @@ const ujra = document.getElementById("ujra")
 
 const valtasR = document.getElementById("valtasR")
 
-valtasR.style.visibility = "hidden"
 
 const bejelenkezesGomb = document.getElementById("bejelenkezesGomb")
 
@@ -24,7 +23,7 @@ const ellefelPapir = document.getElementById("ellenfelPapir")
 const ellenfelOllo = document.getElementById("ellenfelOllo")
 
 const vissza = document.getElementById("vissza")
-vissza.style.visibility = "hidden"
+vissza.addEventListener("click", jatekLeallitasa)
 
 jatekter.style.visibility = "hidden"
 jatekter.style.display = "none"
@@ -65,7 +64,7 @@ function Bejelentkezes() {
 
     const bejelenkezesHiba = document.getElementById("bejelenkezesHiba")
     bejelenkezesHiba.style.color = "red"
-    let specialisKarakterek = ["\""]
+    let specialisKarakterek = ["\\","|","Ä","€","÷","×","§","'","~","\"","ˇ","^","+","!","˘","%","°","/","˛","=","`","(","˙",")","´","˝","¨","¸","ä","đ","Đ","[","]","ł","Ł","$","ß","¤","<",">","#","&","@","{","}",";","?",",",".",":","*","-","_"]
 
 
 
@@ -84,8 +83,19 @@ function Bejelentkezes() {
         {
             if(!(isNaN(bejelenkezesNev[i])))
             {
-                bejelenkezesHiba.innerHTML = "A név nem tartalmazhat számot vagy speciális karaktert!"
+                bejelenkezesHiba.innerHTML = "A név nem tartalmazhat számot!"
                 return
+            }
+        }
+        for(let i = 0;i<bejelenkezesNev.length;i++)
+        {
+            for(let j = 0;j<specialisKarakterek.length;j++)
+            {
+                if(bejelenkezesNev[i] == specialisKarakterek[j])
+                {
+                    bejelenkezesHiba.innerHTML = "A név nem tartalmazhat speciális karaktert!"
+                    return
+                }
             }
         }
 
@@ -221,4 +231,17 @@ function ujrainditas()
     ellenfelPont.innerHTML = "Ellenfél pontja: "+ePont
 
 
+}
+
+function jatekLeallitasa()
+{
+    ujrainditas()
+
+    jatekter.style.visibility = "hidden"
+    jatekter.style.display = "none"
+
+    bejelentkezes.style.visibility = "visible"
+    bejelentkezes.style.display = "flex"
+
+    container.classList.add("oldalszele")
 }
