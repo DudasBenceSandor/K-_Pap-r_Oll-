@@ -65,6 +65,7 @@ function Bejelentkezes() {
 
     const bejelenkezesHiba = document.getElementById("bejelenkezesHiba")
     bejelenkezesHiba.style.color = "red"
+    let specialisKarakterek = ["\""]
 
 
 
@@ -83,7 +84,7 @@ function Bejelentkezes() {
         {
             if(!(isNaN(bejelenkezesNev[i])))
             {
-                bejelenkezesHiba.innerHTML = "A név nem tartalmazhat számot!"
+                bejelenkezesHiba.innerHTML = "A név nem tartalmazhat számot vagy speciális karaktert!"
                 return
             }
         }
