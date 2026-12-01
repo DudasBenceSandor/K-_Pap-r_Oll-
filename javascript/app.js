@@ -1,9 +1,3 @@
-let felhasznalok = [
-    {
-        nev:"admin",
-        email:"admin@gmail.com"
-    },
-]
 const container = document.getElementById("container")
 container.classList.add("oldalszele")
 const bejelentkezes = document.getElementById("bejelenkezes")
@@ -90,6 +84,7 @@ function Bejelentkezes() {
             if(!(isNaN(bejelenkezesNev[i])))
             {
                 bejelenkezesHiba.innerHTML = "A név nem tartalmazhat számot!"
+                return
             }
         }
 
