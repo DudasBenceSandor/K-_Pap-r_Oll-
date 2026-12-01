@@ -4,9 +4,9 @@ let felhasznalok = [
         email:"admin@gmail.com"
     },
 ]
-
+const container = document.getElementById("container")
+container.classList.add("oldalszele")
 const bejelentkezes = document.getElementById("bejelenkezes")
-const regisztracio = document.getElementById("regisztracio")
 const jatekter = document.getElementById("jatekter")
 
 const ujra = document.getElementById("ujra")
@@ -17,7 +17,6 @@ valtasR.style.visibility = "hidden"
 
 const bejelenkezesGomb = document.getElementById("bejelenkezesGomb")
 
-const regisztracioGomb = document.getElementById("regisztracioGomb")
 
 const jatekosKo = document.getElementById("jatekosKo")
 jatekosKo.value = 0
@@ -35,9 +34,6 @@ vissza.style.visibility = "hidden"
 
 jatekter.style.visibility = "hidden"
 jatekter.style.display = "none"
-
-regisztracio.style.visibility = "hidden"
-regisztracio.style.display = "none"
 
 const jatekosPont = document.getElementById("jatekosPont")
 const ellenfelPont = document.getElementById("ellenfelPont")
@@ -123,15 +119,12 @@ function Bejelentkezes() {
 
 
         jatekos = bejelenkezesNev
-
+        container.classList.remove("oldalszele")
         jatekterMegjelenes()
 
 
 } 
 
-function Regisztracio(){
-
-}
 
 function gombokLetiltasa()
 {
