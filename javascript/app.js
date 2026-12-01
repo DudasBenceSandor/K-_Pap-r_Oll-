@@ -77,65 +77,6 @@ function Bejelentkezes() {
     bejelenkezesHiba.style.color = "red"
 
 
-        /* if(bejelenkezesNev == "" && bejelenkezesEmail == "")
-
-        {
-            bejelenkezesHiba.style.color = "red"
-            bejelenkezesHiba.innerHTML = "Nem adtál meg semmilyen adatot!"
-            return
-        }
-
-        if(bejelenkezesNev == "")
-        {
-            bejelenkezesHiba.style.color = "red"
-            bejelenkezesHiba.innerHTML = "Nem adtál meg felhasználó nevet!"
-            return
-        }
-
-        if(bejelenkezesEmail == "")
-        {
-            bejelenkezesHiba.style.color = "red"
-            bejelenkezesHiba.innerHTML = "Nem adtál meg email címet!"
-            return
-        }
-
-
-
-    for (let i = 0; i < felhasznalok.length; i++)
-    {
-        if(bejelenkezesNev == felhasznalok[i].nev && bejelenkezesEmail == felhasznalok[i].email)
-        {
-            bejelentkezes.style.visibility = "hidden"
-            bejelentkezes.style.display = "none"
-            
-            jatekter.style.visibility = "visible"
-            jatekter.style.display = "flex"
-
-            jatekos = bejelenkezesNev
-
-            document.getElementById("bejelenkezesNev").value = ""
-            document.getElementById("bejelenkezesEmail").value = ""
-
-        }
-        else if(bejelenkezesNev != felhasznalok[i].nev && bejelenkezesEmail == felhasznalok[i].email)
-        {
-            bejelenkezesHiba.style.color = "red"
-            bejelenkezesHiba.innerHTML = "Hibás felhasználó név!"
-        }
-
-
-        else if(bejelenkezesEmail != felhasznalok[i].email && bejelenkezesNev == felhasznalok[i].nev)
-        {
-            bejelenkezesHiba.style.color = "red"
-            bejelenkezesHiba.innerHTML = "Hibás email cím!"
-        }
-
-
-        else if (bejelenkezesNev != felhasznalok[i].nev && bejelenkezesEmail != felhasznalok[i].email){
-            bejelenkezesHiba.style.color = "red"
-            bejelenkezesHiba.innerHTML = "Nem vagy még regisztrálva!"
-        }
-    } */
 
         if (bejelenkezesNev == "" && bejelenkezesEmail == "")
         {
@@ -164,21 +105,22 @@ function Bejelentkezes() {
 
         if (emailSzeleteles.length != 2)
         {
-            bejelenkezesHiba.innerHTML = "Érvénytelen email cím!"
+            bejelenkezesHiba.innerHTML = "Nem megfelelő email formátum"
             return
         }
 
         if (emailSzeleteles[0].length < 3 || emailSzeleteles[0].length > 64 || emailSzeleteles[1].length > 253)
         {
-            bejelenkezesHiba.innerHTML = "Érvénytelen email cím!"
+            bejelenkezesHiba.innerHTML = "Érvénytelen email cím hossza!"
             return
         }
 
         if (emailSzeleteles[1].indexOf(".") == -1)
         {
-            bejelenkezesHiba.innerHTML = "Érvénytelen email cím!"
+            bejelenkezesHiba.innerHTML = "Érvénytelen email cím végződés!"
             return
         }
+
 
         jatekos = bejelenkezesNev
 
@@ -267,9 +209,6 @@ function jatek()
         gombokLetiltasa()
     }
 }
-
-
-
 
 function ujrainditas()
 {
