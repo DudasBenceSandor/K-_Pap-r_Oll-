@@ -85,6 +85,13 @@ function Bejelentkezes() {
             bejelenkezesHiba.innerHTML = "Nem adtál meg felhasználó nevet!"
             return
         }
+        for(let i = 0;i<bejelenkezesNev.length;i++)
+        {
+            if(!(isNaN(bejelenkezesNev[i])))
+            {
+                bejelenkezesHiba.innerHTML = "A név nem tartalmazhat számot!"
+            }
+        }
 
         if (bejelenkezesEmail == "")
         {
