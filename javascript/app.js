@@ -127,6 +127,7 @@ function Bejelentkezes() {
     nevInput.value = ""
     emailInput.value = ""
     jatekterMegjelenes()
+    ujrainditas()
 }
 
 
@@ -214,6 +215,7 @@ function ujrainditas()
     jatekosPapir.addEventListener("click",jatek)
     jatekosOllo.addEventListener("click",jatek)
 
+    allas.innerHTML = ""
     jatekosPont.innerHTML = jatekos +" pontja"
     jP.innerHTML = jPont
     ellenfelPont.innerHTML = "Gép pontja"
