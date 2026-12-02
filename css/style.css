@@ -9,7 +9,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: Arial, sans-serif;
+    font-weight: 600;
     background-color: #f2f7f1;
     color: #222;
     text-align: center;
@@ -17,18 +18,21 @@ body {
 
 #container {
     display: flex;
-    height: 100%;
+    height: 95%;
+    width: 500px;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    border: 5px solid #35A929;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 5px 5px 10px #35A929;
 }
 .oldalszele
 {
     width: 100%;
 }
 
-#bejelenkezes, #regisztracio {
+#bejelenkezes{
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -94,10 +98,7 @@ h1 {
     gap: 15px;
     width: 100%;
     margin: 0 auto;
-    padding: 15px;
     background-color: white;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 #jatekos > h2, #ellenfel > h2 {
@@ -111,14 +112,13 @@ h1 {
 }
 
 img {
-    width: 150px;
+    width: 100px;
     display: block;
     margin: 0 auto;
 }
 
 #jatekos > a > img {
     border: 2px solid transparent;
-    border-radius: 10px;
     transition: transform 1s, border-color 1s;
 }
 
@@ -127,33 +127,40 @@ img {
     border-color: red;
 }
 
-.kijelolt{
-    transform: scale(1.1);
-    border: 2px solid transparent;
-    border-radius: 10px;
-    border-color: blue;
-    transition: transform 1s, border-color 1s;
-}
-
 #ellenfel > a {
     cursor: default;
 }
 
 #pontszamlalo {
     display: flex;
+    color: #35A929;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     gap: 10px;
-    font-size: 1rem;
+    font-size: 1.1rem;
+}
+#allas{
+    font-family: Arial, sans-serif;
+    font-size: 2.1rem;
+    font-weight: 800;
 }
 
 #jatekosPont {
     color: #35A929;
 }
+#jP{
+    color: red;
+    text-shadow: 0px 1px 2px red;
+}
+#eP{
+    color: red;
+    text-shadow: 0px 1px 2px red;
+}
+
 
 #ellenfelPont {
-    color: #d32f2f;
+    color: #35A929;
 }
 
 #jatekter > input[type="button"] {
@@ -165,7 +172,7 @@ img {
 }
 
 @media (max-width: 600px) {
-    #bejelenkezes, #regisztracio {
+    #bejelenkezes {
         width: 80%;
     }
 

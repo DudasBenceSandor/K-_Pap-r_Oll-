@@ -18,9 +18,8 @@ jatekosPapir.value = 1
 const jatekosOllo = document.getElementById("jatekosOllo")
 jatekosOllo.value = 2
 
-const ellefelKo = document.getElementById("ellenfelKo")
-const ellefelPapir = document.getElementById("ellenfelPapir")
-const ellenfelOllo = document.getElementById("ellenfelOllo")
+const ellenfelImg = document.getElementById("ellenfelImg")
+
 
 const vissza = document.getElementById("vissza")
 vissza.addEventListener("click", jatekLeallitasa)
@@ -29,7 +28,9 @@ jatekter.style.visibility = "hidden"
 jatekter.style.display = "none"
 
 const jatekosPont = document.getElementById("jatekosPont")
+const jP = document.getElementById("jP")
 const ellenfelPont = document.getElementById("ellenfelPont")
+const eP = document.getElementById("eP")
 const allas = document.getElementById("allas")
 
 let jPont = 0
@@ -55,88 +56,78 @@ function jatekterMegjelenes()
     bejelentkezes.style.display = "none"
 
 }
-
 function Bejelentkezes() {
-    const bejelenkezesNev = document.getElementById("bejelenkezesNev").value
-    const bejelenkezesEmail = document.getElementById("bejelenkezesEmail").value
-
-    let emailSzeleteles = bejelenkezesEmail.split("@")
-
+    const nevInput = document.getElementById("bejelenkezesNev")
+    const emailInput = document.getElementById("bejelenkezesEmail")
     const bejelenkezesHiba = document.getElementById("bejelenkezesHiba")
+
+    const bejelenkezesNev = nevInput.value
+    const bejelenkezesEmail = emailInput.value
+    const emailSzeleteles = bejelenkezesEmail.split("@")
+
     bejelenkezesHiba.style.color = "red"
-    let specialisKarakterek = ["\\","|","Ä","€","÷","×","§","'","~","\"","ˇ","^","+","!","˘","%","°","/","˛","=","`","(","˙",")","´","˝","¨","¸","ä","đ","Đ","[","]","ł","Ł","$","ß","¤","<",">","#","&","@","{","}",";","?",",",".",":","*","-","_"]
 
+    if (bejelenkezesNev == "" && bejelenkezesEmail == "") {
+        bejelenkezesHiba.innerHTML = "Nem adtál meg semmilyen adatot!"
+        return
+    }
 
+    if (bejelenkezesNev == "") {
+        bejelenkezesHiba.innerHTML = "Nem adtál meg felhasználó nevet!"
+        return
+    }
 
-        if (bejelenkezesNev == "" && bejelenkezesEmail == "")
+    if (bejelenkezesEmail == "") {
+        bejelenkezesHiba.innerHTML = "Nem adtál meg email címet!"
+        return
+    }
+
+    if (bejelenkezesNev.length < 8 || bejelenkezesNev.length > 16) {
+        bejelenkezesHiba.innerHTML = "A név nem lehet 8 karakternél kevesebb vagy 16 karakternél több!"
+        return
+    }
+
+    if (/\s/.test(bejelenkezesNev)) {
+        bejelenkezesHiba.innerHTML = "A név nem tartalmazhat szóközt!"
+        return
+    }
+
+    for(let i = 0;i<bejelenkezesNev.length;i++)
+    {
+        if(!(isNaN(bejelenkezesNev[i])))
         {
-            bejelenkezesHiba.innerHTML = "Nem adtál meg semmilyen adatot!"
+            bejelenkezesHiba.innerHTML = "A név nem tartalmazhat számot!"
             return
         }
+    }
 
-        if (bejelenkezesNev == "")
-        {
-            bejelenkezesHiba.innerHTML = "Nem adtál meg felhasználó nevet!"
-            return
-        }
-        for(let i = 0;i<bejelenkezesNev.length;i++)
-        {
-            if(!(isNaN(bejelenkezesNev[i])))
-            {
-                bejelenkezesHiba.innerHTML = "A név nem tartalmazhat számot!"
-                return
-            }
-        }
-        for(let i = 0;i<bejelenkezesNev.length;i++)
-        {
-            for(let j = 0;j<specialisKarakterek.length;j++)
-            {
-                if(bejelenkezesNev[i] == specialisKarakterek[j])
-                {
-                    bejelenkezesHiba.innerHTML = "A név nem tartalmazhat speciális karaktert!"
-                    return
-                }
-            }
-        }
+    if (/[^\p{L}]/u.test(bejelenkezesNev)) {
+        bejelenkezesHiba.innerHTML = "A név nem tartalmazhat speciális karaktert!"
+        return
+    }
 
-        if (bejelenkezesEmail == "")
-        {
-            bejelenkezesHiba.innerHTML = "Nem adtál meg email címet!"
-            return
-        }
+    if (emailSzeleteles.length != 2) {
+        bejelenkezesHiba.innerHTML = "Nem megfelelő email formátum"
+        return
+    }
 
-        if (bejelenkezesNev.length < 8 || bejelenkezesNev.length > 16)
-        {
-            bejelenkezesHiba.innerHTML = "A név nem lehet 8 karakternél kevesebb vagy 16 karakternél több!"
-            return
-        }
+    if (emailSzeleteles[0].length < 3 || emailSzeleteles[0].length > 64 || emailSzeleteles[1].length > 253) {
+        bejelenkezesHiba.innerHTML = "Érvénytelen email cím hossza!"
+        return
+    }
 
+    if (!/^[^.\s]+(\.[^.\s]+)+$/.test(emailSzeleteles[1])) {
+        bejelenkezesHiba.innerHTML = "Érvénytelen email cím végződés!"
+        return
+    }
 
-        if (emailSzeleteles.length != 2)
-        {
-            bejelenkezesHiba.innerHTML = "Nem megfelelő email formátum"
-            return
-        }
-
-        if (emailSzeleteles[0].length < 3 || emailSzeleteles[0].length > 64 || emailSzeleteles[1].length > 253)
-        {
-            bejelenkezesHiba.innerHTML = "Érvénytelen email cím hossza!"
-            return
-        }
-
-        if (emailSzeleteles[1].indexOf(".") == -1)
-        {
-            bejelenkezesHiba.innerHTML = "Érvénytelen email cím végződés!"
-            return
-        }
-
-
-        jatekos = bejelenkezesNev
-        container.classList.remove("oldalszele")
-        jatekterMegjelenes()
-
-
-} 
+    jatekos = bejelenkezesNev
+    container.classList.remove("oldalszele")
+    bejelenkezesHiba.innerHTML = ""
+    nevInput.value = ""
+    emailInput.value = ""
+    jatekterMegjelenes()
+}
 
 
 function gombokLetiltasa()
@@ -152,33 +143,26 @@ function Ellenfelmegjelenik(szam)
     switch (szam)
     {
         case 0:
-            ellefelKo.classList.add("kijelolt")
+            ellenfelImg.src = "/img/ko.png"
             break;
         case 1:
-            ellefelPapir.classList.add("kijelolt")
+            ellenfelImg.src = "/img/papir.png"
             break
         case 2:
-            ellenfelOllo.classList.add("kijelolt")
+            ellenfelImg.src = "/img/ollo.png"
             break
+
         default:
+
             break
 
     }
      
 }
 
-function Ellenfeleltunik()
-{
-            ellefelKo.classList.remove("kijelolt")
-
-            ellefelPapir.classList.remove("kijelolt")
-
-            ellenfelOllo.classList.remove("kijelolt")
-}
 
 function jatek()
 {
-    Ellenfeleltunik()
     let valasztott = Number(this.value)
     let Ellenfelvalaszott = Math.floor(Math.random()*3)
 
@@ -199,8 +183,10 @@ function jatek()
         ePont+=1
     }
 
-    jatekosPont.innerHTML = jatekos +" pontja: "+jPont
-    ellenfelPont.innerHTML = "Ellenfél pontja: "+ePont
+    jatekosPont.innerHTML = jatekos +" pontja"
+    jP.innerHTML = jPont
+    ellenfelPont.innerHTML = "Gép pontja"
+    eP.innerHTML = ePont
 
     ujra.addEventListener("click",ujrainditas)
 
@@ -218,7 +204,8 @@ function jatek()
 
 function ujrainditas()
 {
-    Ellenfeleltunik()
+
+    ellenfelImg.src = ""
 
     jPont = 0
     ePont = 0
@@ -227,8 +214,10 @@ function ujrainditas()
     jatekosPapir.addEventListener("click",jatek)
     jatekosOllo.addEventListener("click",jatek)
 
-    jatekosPont.innerHTML = jatekos +" pontja: "+jPont
-    ellenfelPont.innerHTML = "Ellenfél pontja: "+ePont
+    jatekosPont.innerHTML = jatekos +" pontja"
+    jP.innerHTML = jPont
+    ellenfelPont.innerHTML = "Gép pontja"
+    eP.innerHTML = ePont
 
 
 }
