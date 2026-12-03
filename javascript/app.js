@@ -1,11 +1,13 @@
-const container = document.getElementById("container")
+document.addEventListener("DOMContentLoaded", (event) =>{
+    const container = document.getElementById("container")
 container.classList.add("oldalszele")
 const bejelentkezes = document.getElementById("bejelenkezes")
+const regisztracio = document.getElementById("regisztracio")
 const jatekter = document.getElementById("jatekter")
 
-const ujra = document.getElementById("ujra")
+const Valtas = document.getElementsByClassName("Valtas")
 
-const valtasR = document.getElementById("valtasR")
+const ujra = document.getElementById("ujra")
 
 
 const bejelenkezesGomb = document.getElementById("bejelenkezesGomb")
@@ -26,6 +28,8 @@ vissza.addEventListener("click", jatekLeallitasa)
 
 jatekter.style.visibility = "hidden"
 jatekter.style.display = "none"
+regisztracio.style.visibility = "hidden"
+regisztracio.style.display = "none"
 
 const jatekosPont = document.getElementById("jatekosPont")
 const jP = document.getElementById("jP")
@@ -46,6 +50,29 @@ jatekosKo.addEventListener("click",jatek)
 jatekosPapir.addEventListener("click",jatek)
 jatekosOllo.addEventListener("click",jatek)
 
+
+
+
+function Valtasok()
+{
+    if(Valtas[0].style.visibility == "hidden")
+    {
+        Valtas[0].style.visibility = "visible"
+        Valtas[0].style.display = "flex"
+        
+        Valtas[1].style.visibility = "hidden"
+        Valtas[1].style.display = "none"
+        return
+    }
+        if(Valtas[1].style.visibility == "hidden")
+    {
+        Valtas[1].style.visibility = "visible"
+        Valtas[1].style.display = "flex"
+        Valtas[0].style.visibility = "hidden"
+        Valtas[0].style.display = "none"
+        return
+    }
+}
 
 function jatekterMegjelenes()
 {
@@ -236,3 +263,5 @@ function jatekLeallitasa()
 
     container.classList.add("oldalszele")
 }
+
+})
