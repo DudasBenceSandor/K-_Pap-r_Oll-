@@ -1,46 +1,72 @@
-document.addEventListener("DOMContentLoaded", (event) =>{
-    const container = document.getElementById("container")
-container.classList.add("oldalszele")
-const bejelentkezes = document.getElementById("bejelenkezes")
-const regisztracio = document.getElementById("regisztracio")
-const jatekter = document.getElementById("jatekter")
+let container
+let bejelentkezes
+let regisztracio
+let jatekter
+let Valtas
+let ujra
+let bejelenkezesGomb
 
-const Valtas = document.getElementsByClassName("Valtas")
+let jatekosKo
+let jatekosPapir
+let jatekosOllo
 
-const ujra = document.getElementById("ujra")
+let ellenfelImg
 
+let vissza
 
-const bejelenkezesGomb = document.getElementById("bejelenkezesGomb")
-
-
-const jatekosKo = document.getElementById("jatekosKo")
-jatekosKo.value = 0
-const jatekosPapir = document.getElementById("jatekosPapir")
-jatekosPapir.value = 1
-const jatekosOllo = document.getElementById("jatekosOllo")
-jatekosOllo.value = 2
-
-const ellenfelImg = document.getElementById("ellenfelImg")
-
-
-const vissza = document.getElementById("vissza")
-vissza.addEventListener("click", jatekLeallitasa)
-
-jatekter.style.visibility = "hidden"
-jatekter.style.display = "none"
-regisztracio.style.visibility = "hidden"
-regisztracio.style.display = "none"
-
-const jatekosPont = document.getElementById("jatekosPont")
-const jP = document.getElementById("jP")
-const ellenfelPont = document.getElementById("ellenfelPont")
-const eP = document.getElementById("eP")
-const allas = document.getElementById("allas")
+let jatekosPont
+let jP
+let ellenfelPont
+let eP
+let allas
 
 let jPont = 0
 let ePont = 0
 
 let jatekos
+
+
+
+document.addEventListener("DOMContentLoaded", (event) =>{
+container = document.getElementById("container")
+container.classList.add("oldalszele")
+bejelentkezes = document.getElementById("bejelenkezes")
+regisztracio = document.getElementById("regisztracio")
+jatekter = document.getElementById("jatekter")
+
+Valtas = document.getElementsByClassName("Valtas")
+
+ujra = document.getElementById("ujra")
+
+
+bejelenkezesGomb = document.getElementById("bejelenkezesGomb")
+
+
+jatekosKo = document.getElementById("jatekosKo")
+jatekosKo.value = 0
+jatekosPapir = document.getElementById("jatekosPapir")
+jatekosPapir.value = 1
+jatekosOllo = document.getElementById("jatekosOllo")
+jatekosOllo.value = 2
+
+ellenfelImg = document.getElementById("ellenfelImg")
+
+
+vissza = document.getElementById("vissza")
+vissza.addEventListener("click", jatekLeallitasa)
+
+jatekter.style.visibility = "hidden"
+jatekter.style.display = "none"
+/* regisztracio.style.visibility = "hidden"
+regisztracio.style.display = "none" */
+
+jatekosPont = document.getElementById("jatekosPont")
+jP = document.getElementById("jP")
+ellenfelPont = document.getElementById("ellenfelPont")
+eP = document.getElementById("eP")
+allas = document.getElementById("allas")
+
+
 
 
 bejelenkezesGomb.addEventListener("click",Bejelentkezes)
@@ -50,7 +76,7 @@ jatekosKo.addEventListener("click",jatek)
 jatekosPapir.addEventListener("click",jatek)
 jatekosOllo.addEventListener("click",jatek)
 
-
+})
 
 
 function Valtasok()
@@ -83,6 +109,7 @@ function jatekterMegjelenes()
     bejelentkezes.style.display = "none"
 
 }
+
 function Bejelentkezes() {
     const nevInput = document.getElementById("bejelenkezesNev")
     const emailInput = document.getElementById("bejelenkezesEmail")
@@ -263,5 +290,3 @@ function jatekLeallitasa()
 
     container.classList.add("oldalszele")
 }
-
-})
