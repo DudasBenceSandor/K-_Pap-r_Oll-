@@ -144,13 +144,13 @@ function Ellenfelmegjelenik(szam)
     switch (szam)
     {
         case 0:
-            ellenfelImg.src = "/img/ko.png"
+            ellenfelImg.src = "./img/ko.png"
             break;
         case 1:
-            ellenfelImg.src = "/img/papir.png"
+            ellenfelImg.src = "./img/papir.png"
             break
         case 2:
-            ellenfelImg.src = "/img/ollo.png"
+            ellenfelImg.src = "./img/ollo.png"
             break
 
         default:
