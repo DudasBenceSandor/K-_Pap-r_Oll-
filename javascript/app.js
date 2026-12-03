@@ -198,7 +198,7 @@ function jatek()
     }
     if (ePont == 10)
     {
-        allas.innerHTML = "Ellenfél Nyert!"
+        allas.innerHTML = "Gép Nyert!"
         gombokLetiltasa()
     }
 }
