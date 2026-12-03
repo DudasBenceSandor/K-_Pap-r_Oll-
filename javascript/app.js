@@ -82,8 +82,8 @@ function Bejelentkezes() {
         return
     }
 
-    if (bejelenkezesNev.length < 8 || bejelenkezesNev.length > 16) {
-        bejelenkezesHiba.innerHTML = "A név nem lehet 8 karakternél kevesebb vagy 16 karakternél több!"
+    if (bejelenkezesNev.length < 8 || bejelenkezesNev.length >= 20) {
+        bejelenkezesHiba.innerHTML = "A név nem lehet 8 karakternél kevesebb vagy 20 karakternél több!"
         return
     }
 
