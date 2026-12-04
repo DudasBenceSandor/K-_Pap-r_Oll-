@@ -2,7 +2,7 @@ let container
 let bejelentkezes
 let regisztracio
 let jatekter
-/* let Valtas */
+let Valtas
 let ujra
 let bejelenkezesGomb
 
@@ -34,7 +34,7 @@ bejelentkezes = document.getElementById("bejelenkezes")
 regisztracio = document.getElementById("regisztracio")
 jatekter = document.getElementById("jatekter")
 
-/* Valtas = document.getElementsByClassName("Valtas") */
+Valtas = document.getElementsByClassName("Valtas")
 
 ujra = document.getElementById("ujra")
 
@@ -66,13 +66,13 @@ ellenfelPont = document.getElementById("ellenfelPont")
 eP = document.getElementById("eP")
 allas = document.getElementById("allas")
 
-/* 
+
 Valtas[0].addEventListener("click",Valtasok)
-Valtas[1].addEventListener("click",Valtasok) */
+Valtas[1].addEventListener("click",Valtasok)
 
 
 
-bejelenkezesGomb.addEventListener("click",Bejelentkezes)
+regisztracio.addEventListener("click",Regisztarcio)
 
 
 jatekosKo.addEventListener("click",jatek)
@@ -81,7 +81,7 @@ jatekosOllo.addEventListener("click",jatek)
 
 })
 
-/* 
+
 function Valtasok()
 {
     if(bejelentkezes.style.visibility == "hidden")
@@ -102,7 +102,7 @@ function Valtasok()
         bejelentkezes.style.display = "none"
         return
     }
-} */
+}
 
 function jatekterMegjelenes()
 {
@@ -112,76 +112,79 @@ function jatekterMegjelenes()
     bejelentkezes.style.visibility = "hidden"
     bejelentkezes.style.display = "none"
 
+    regisztracio.style.visibility = "hidden"
+    regisztracio.style.display = "none"
+
 }
 
-function Bejelentkezes() {
-    const nevInput = document.getElementById("bejelenkezesNev")
-    const emailInput = document.getElementById("bejelenkezesEmail")
-    const bejelenkezesHiba = document.getElementById("bejelenkezesHiba")
+function Regisztarcio() {
+    const nevInput = document.getElementById("regisztracioNev")
+    const emailInput = document.getElementById("regisztracioEmail")
+    const regisztracioHiba = document.getElementById("regisztracioHiba")
 
-    const bejelenkezesNev = nevInput.value
-    const bejelenkezesEmail = emailInput.value
-    const emailSzeleteles = bejelenkezesEmail.split("@")
+    const regisztracioNev = nevInput.value
+    const regisztracioEmail = emailInput.value
+    const emailSzeleteles = regisztracioEmail.split("@")
 
-    bejelenkezesHiba.style.color = "red"
+    regisztracioHiba.style.color = "red"
 
-    if (bejelenkezesNev == "" && bejelenkezesEmail == "") {
-        bejelenkezesHiba.innerHTML = "Nem adtál meg semmilyen adatot!"
+    if (regisztracioNev == "" && regisztracioEmail == "") {
+        regisztracioHiba.innerHTML = "Nem adtál meg semmilyen adatot!"
         return
     }
 
-    if (bejelenkezesNev == "") {
-        bejelenkezesHiba.innerHTML = "Nem adtál meg felhasználó nevet!"
+    if (regisztracioNev == "") {
+        regisztracioHiba.innerHTML = "Nem adtál meg felhasználó nevet!"
         return
     }
 
-    if (bejelenkezesEmail == "") {
-        bejelenkezesHiba.innerHTML = "Nem adtál meg email címet!"
+    if (regisztracioEmail == "") {
+        regisztracioHiba.innerHTML = "Nem adtál meg email címet!"
         return
     }
 
-    if (bejelenkezesNev.length < 8 || bejelenkezesNev.length >= 20) {
-        bejelenkezesHiba.innerHTML = "A név nem lehet 8 karakternél kevesebb vagy 20 karakternél több!"
+    if (regisztracioNev.length < 8 || regisztracioNev.length >= 20) {
+        regisztracioHiba.innerHTML = "A név nem lehet 8 karakternél kevesebb vagy 20 karakternél több!"
         return
     }
 
-    if (/\s/.test(bejelenkezesNev)) {
-        bejelenkezesHiba.innerHTML = "A név nem tartalmazhat szóközt!"
+    if (/\s/.test(regisztracioNev)) {
+        regisztracioHiba.innerHTML = "A név nem tartalmazhat szóközt!"
         return
     }
 
-    for(let i = 0;i<bejelenkezesNev.length;i++)
+    for(let i = 0;i<regisztracioNev.length;i++)
     {
-        if(!(isNaN(bejelenkezesNev[i])))
+        if(!(isNaN(regisztracioNev[i])))
         {
-            bejelenkezesHiba.innerHTML = "A név nem tartalmazhat számot!"
+            regisztracioHiba.innerHTML = "A név nem tartalmazhat számot!"
             return
         }
     }
 
-    if (/[^\p{L}]/u.test(bejelenkezesNev)) {
-        bejelenkezesHiba.innerHTML = "A név nem tartalmazhat speciális karaktert!"
+    if (/[^\p{L}]/u.test(regisztracioNev)) {
+        regisztracioHiba.innerHTML = "A név nem tartalmazhat speciális karaktert!"
         return
     }
 
     if (emailSzeleteles.length != 2) {
-        bejelenkezesHiba.innerHTML = "Nem megfelelő email formátum"
+        regisztracioHiba.innerHTML = "Nem megfelelő email formátum"
         return
     }
 
     if (emailSzeleteles[0].length < 3 || emailSzeleteles[0].length > 64 || emailSzeleteles[1].length > 253) {
-        bejelenkezesHiba.innerHTML = "Érvénytelen email cím hossza!"
+        regisztracioHiba.innerHTML = "Érvénytelen email cím hossza!"
         return
     }
 
     if (!/^[^.\s]+(\.[^.\s]+)+$/.test(emailSzeleteles[1])) {
-        bejelenkezesHiba.innerHTML = "Érvénytelen email cím végződés!"
+        regisztracioHiba.innerHTML = "Érvénytelen email cím végződés!"
         return
     }
 
-    jatekos = bejelenkezesNev
+    jatekos = regisztracioNev
     container.classList.remove("oldalszele")
-    bejelenkezesHiba.innerHTML = ""
+    regisztracioHiba.innerHTML = ""
     nevInput.value = ""
     emailInput.value = ""
     jatekterMegjelenes()
