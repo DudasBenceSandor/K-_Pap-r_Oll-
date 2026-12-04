@@ -32,7 +32,7 @@ body {
     width: 100%;
 }
 
-#bejelenkezes{
+#bejelenkezes,#regisztracio{
     display: flex;
     flex-direction: column;
     justify-content: center;

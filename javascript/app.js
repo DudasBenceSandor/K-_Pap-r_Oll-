@@ -2,7 +2,7 @@ let container
 let bejelentkezes
 let regisztracio
 let jatekter
-let Valtas
+/* let Valtas */
 let ujra
 let bejelenkezesGomb
 
@@ -34,7 +34,7 @@ bejelentkezes = document.getElementById("bejelenkezes")
 regisztracio = document.getElementById("regisztracio")
 jatekter = document.getElementById("jatekter")
 
-Valtas = document.getElementsByClassName("Valtas")
+/* Valtas = document.getElementsByClassName("Valtas") */
 
 ujra = document.getElementById("ujra")
 
@@ -57,8 +57,8 @@ vissza.addEventListener("click", jatekLeallitasa)
 
 jatekter.style.visibility = "hidden"
 jatekter.style.display = "none"
-/* regisztracio.style.visibility = "hidden"
-regisztracio.style.display = "none" */
+regisztracio.style.visibility = "hidden"
+regisztracio.style.display = "none"
 
 jatekosPont = document.getElementById("jatekosPont")
 jP = document.getElementById("jP")
@@ -66,6 +66,9 @@ ellenfelPont = document.getElementById("ellenfelPont")
 eP = document.getElementById("eP")
 allas = document.getElementById("allas")
 
+/* 
+Valtas[0].addEventListener("click",Valtasok)
+Valtas[1].addEventListener("click",Valtasok) */
 
 
 
@@ -78,27 +81,28 @@ jatekosOllo.addEventListener("click",jatek)
 
 })
 
-
+/* 
 function Valtasok()
 {
-    if(Valtas[0].style.visibility == "hidden")
+    if(bejelentkezes.style.visibility == "hidden")
     {
-        Valtas[0].style.visibility = "visible"
-        Valtas[0].style.display = "flex"
-        
-        Valtas[1].style.visibility = "hidden"
-        Valtas[1].style.display = "none"
+        bejelentkezes.style.visibility = "visible"
+        bejelentkezes.style.display = "flex"
+
+        regisztracio.style.visibility = "hidden"
+        regisztracio.style.display = "none"
         return
     }
-        if(Valtas[1].style.visibility == "hidden")
+    if(regisztracio.style.visibility == "hidden")
     {
-        Valtas[1].style.visibility = "visible"
-        Valtas[1].style.display = "flex"
-        Valtas[0].style.visibility = "hidden"
-        Valtas[0].style.display = "none"
+        regisztracio.style.visibility = "visible"
+        regisztracio.style.display = "flex"
+
+        bejelentkezes.style.visibility = "hidden"
+        bejelentkezes.style.display = "none"
         return
     }
-}
+} */
 
 function jatekterMegjelenes()
 {
