@@ -1,10 +1,18 @@
 let container
-let bejelentkezes
-let regisztracio
+let form
 let jatekter
-let Valtas
+let ValtasR
+let ValtasB
 let ujra
-let bejelenkezesGomb
+let Gomb
+
+let nevInput
+let emailInput
+let regisztracioHiba
+
+let regisztracioNev
+let regisztracioEmail
+let emailSzeleteles
 
 let jatekosKo
 let jatekosPapir
@@ -30,16 +38,25 @@ let jatekos
 document.addEventListener("DOMContentLoaded", (event) =>{
 container = document.getElementById("container")
 container.classList.add("oldalszele")
-bejelentkezes = document.getElementById("bejelenkezes")
-regisztracio = document.getElementById("regisztracio")
+form = document.getElementById("form")
 jatekter = document.getElementById("jatekter")
 
-Valtas = document.getElementsByClassName("Valtas")
+ValtasR = document.getElementById("ValtasR")
+
+ValtasB = document.getElementById("ValtasB")
+
+ValtasB.style.visibility = "hidden"
+ValtasB.style.display = "none"
+
+ValtasR.addEventListener("click",ValtR)
+
+ValtasB.addEventListener("click",ValtB)
 
 ujra = document.getElementById("ujra")
 
 
-bejelenkezesGomb = document.getElementById("bejelenkezesGomb")
+Gomb = document.getElementById("Gomb")
+Gomb.value = "Bejentkezés"
 
 
 jatekosKo = document.getElementById("jatekosKo")
@@ -57,8 +74,7 @@ vissza.addEventListener("click", jatekLeallitasa)
 
 jatekter.style.visibility = "hidden"
 jatekter.style.display = "none"
-regisztracio.style.visibility = "hidden"
-regisztracio.style.display = "none"
+
 
 jatekosPont = document.getElementById("jatekosPont")
 jP = document.getElementById("jP")
@@ -66,13 +82,6 @@ ellenfelPont = document.getElementById("ellenfelPont")
 eP = document.getElementById("eP")
 allas = document.getElementById("allas")
 
-
-Valtas[0].addEventListener("click",Valtasok)
-Valtas[1].addEventListener("click",Valtasok)
-
-
-
-regisztracio.addEventListener("click",Regisztarcio)
 
 
 jatekosKo.addEventListener("click",jatek)
@@ -82,27 +91,37 @@ jatekosOllo.addEventListener("click",jatek)
 })
 
 
-function Valtasok()
+
+function ValtB()
 {
-    if(bejelentkezes.style.visibility == "hidden")
-    {
-        bejelentkezes.style.visibility = "visible"
-        bejelentkezes.style.display = "flex"
+    Gomb.value = "Bejelenkezés"
 
-        regisztracio.style.visibility = "hidden"
-        regisztracio.style.display = "none"
-        return
-    }
-    if(regisztracio.style.visibility == "hidden")
-    {
-        regisztracio.style.visibility = "visible"
-        regisztracio.style.display = "flex"
+    ValtasR.style.visibility = "visible"
+    ValtasR.style.display = "flex"
+    ValtasR.style.textAlign = "center"
 
-        bejelentkezes.style.visibility = "hidden"
-        bejelentkezes.style.display = "none"
-        return
-    }
+    ValtasB.style.visibility = "hidden"
+    ValtasB.style.display = "none"
+
 }
+
+function ValtR()
+{
+    Gomb.value = "Regisztrácó"
+
+    ValtasB.style.visibility = "visible"
+    ValtasB.style.display = "flex"
+    ValtasB.style.textAlign = "center"
+
+    ValtasR.style.visibility = "hidden"
+    ValtasR.style.display = "none"
+
+    Gomb.addEventListener("click",Regisztarcio)
+    Gomb.removeEventListener("click", Bejelentkezes)
+
+}
+
+
 
 function jatekterMegjelenes()
 {
@@ -118,13 +137,13 @@ function jatekterMegjelenes()
 }
 
 function Regisztarcio() {
-    const nevInput = document.getElementById("regisztracioNev")
-    const emailInput = document.getElementById("regisztracioEmail")
-    const regisztracioHiba = document.getElementById("regisztracioHiba")
+    nevInput = document.getElementById("Nev").value
+    emailInput = document.getElementById("Email").value
+    regisztracioHiba = document.getElementById("Hiba")
 
-    const regisztracioNev = nevInput.value
-    const regisztracioEmail = emailInput.value
-    const emailSzeleteles = regisztracioEmail.split("@")
+    regisztracioNev = nevInput
+    regisztracioEmail = emailInput
+    emailSzeleteles = regisztracioEmail.split("@")
 
     regisztracioHiba.style.color = "red"
 
@@ -191,6 +210,10 @@ function Regisztarcio() {
     ujrainditas()
 }
 
+function Bejelentkezes()
+{
+
+}
 
 function gombokLetiltasa()
 {

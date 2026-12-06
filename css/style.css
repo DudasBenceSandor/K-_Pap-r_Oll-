@@ -32,7 +32,7 @@ body {
     width: 100%;
 }
 
-#bejelenkezes,#regisztracio{
+#form{
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -177,7 +177,7 @@ h1{
 }
 
 @media (max-width: 600px) {
-    #bejelenkezes {
+    #form {
         width: 80%;
     }
 
