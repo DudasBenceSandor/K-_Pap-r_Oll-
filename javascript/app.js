@@ -1,3 +1,6 @@
+let felhasznalokNeve
+let felhasznalokEmail
+
 let container
 let form
 let jatekter
@@ -8,7 +11,7 @@ let Gomb
 
 let nevInput
 let emailInput
-let regisztracioHiba
+let Hiba
 
 let regisztracioNev
 let regisztracioEmail
@@ -33,60 +36,66 @@ let ePont = 0
 
 let jatekos
 
-
-
 document.addEventListener("DOMContentLoaded", (event) =>{
-container = document.getElementById("container")
-container.classList.add("oldalszele")
-form = document.getElementById("form")
-jatekter = document.getElementById("jatekter")
 
-ValtasR = document.getElementById("ValtasR")
+    felhasznalokNeve = []
+    felhasznalokEmail = []
 
-ValtasB = document.getElementById("ValtasB")
+    container = document.getElementById("container")
+    container.classList.add("oldalszele")
+    form = document.getElementById("form")
+    jatekter = document.getElementById("jatekter")
 
-ValtasB.style.visibility = "hidden"
-ValtasB.style.display = "none"
+    ValtasR = document.getElementById("ValtasR")
 
-ValtasR.addEventListener("click",ValtR)
+    ValtasB = document.getElementById("ValtasB")
 
-ValtasB.addEventListener("click",ValtB)
+    ValtasB.style.visibility = "hidden"
+    ValtasB.style.display = "none"
 
-ujra = document.getElementById("ujra")
+    ValtasR.addEventListener("click",ValtR)
 
+    ValtasB.addEventListener("click",ValtB)
 
-Gomb = document.getElementById("Gomb")
-Gomb.value = "Bejentkezés"
+    ujra = document.getElementById("ujra")
 
-
-jatekosKo = document.getElementById("jatekosKo")
-jatekosKo.value = 0
-jatekosPapir = document.getElementById("jatekosPapir")
-jatekosPapir.value = 1
-jatekosOllo = document.getElementById("jatekosOllo")
-jatekosOllo.value = 2
-
-ellenfelImg = document.getElementById("ellenfelImg")
+    nevInput = document.getElementById("Nev")
+    emailInput = document.getElementById("email")
+    Hiba = document.getElementById("Hiba")
 
 
-vissza = document.getElementById("vissza")
-vissza.addEventListener("click", jatekLeallitasa)
-
-jatekter.style.visibility = "hidden"
-jatekter.style.display = "none"
+    Gomb = document.getElementById("Gomb")
+    Gomb.value = "Bejentkezés"
 
 
-jatekosPont = document.getElementById("jatekosPont")
-jP = document.getElementById("jP")
-ellenfelPont = document.getElementById("ellenfelPont")
-eP = document.getElementById("eP")
-allas = document.getElementById("allas")
+    jatekosKo = document.getElementById("jatekosKo")
+    jatekosKo.value = 0
+    jatekosPapir = document.getElementById("jatekosPapir")
+    jatekosPapir.value = 1
+    jatekosOllo = document.getElementById("jatekosOllo")
+    jatekosOllo.value = 2
+
+    ellenfelImg = document.getElementById("ellenfelImg")
+
+
+    vissza = document.getElementById("vissza")
+    vissza.addEventListener("click", jatekLeallitasa)
+
+    jatekter.style.visibility = "hidden"
+    jatekter.style.display = "none"
+
+
+    jatekosPont = document.getElementById("jatekosPont")
+    jP = document.getElementById("jP")
+    ellenfelPont = document.getElementById("ellenfelPont")
+    eP = document.getElementById("eP")
+    allas = document.getElementById("allas")
 
 
 
-jatekosKo.addEventListener("click",jatek)
-jatekosPapir.addEventListener("click",jatek)
-jatekosOllo.addEventListener("click",jatek)
+    jatekosKo.addEventListener("click",jatek)
+    jatekosPapir.addEventListener("click",jatek)
+    jatekosOllo.addEventListener("click",jatek)
 
 })
 
@@ -102,6 +111,9 @@ function ValtB()
 
     ValtasB.style.visibility = "hidden"
     ValtasB.style.display = "none"
+
+    Gomb.removeEventListener("click",Regisztarcio)
+    Gomb.addEventListener("click", Bejelentkezes)
 
 }
 
@@ -128,47 +140,42 @@ function jatekterMegjelenes()
     jatekter.style.visibility = "visible"
     jatekter.style.display = "flex"
 
-    bejelentkezes.style.visibility = "hidden"
-    bejelentkezes.style.display = "none"
-
-    regisztracio.style.visibility = "hidden"
-    regisztracio.style.display = "none"
+    form.style.visibility = "hidden"
+    form.style.display = "none"
 
 }
 
 function Regisztarcio() {
-    nevInput = document.getElementById("Nev").value
-    emailInput = document.getElementById("Email").value
-    regisztracioHiba = document.getElementById("Hiba")
 
-    regisztracioNev = nevInput
-    regisztracioEmail = emailInput
+
+    regisztracioNev = nevInput.value
+    regisztracioEmail = emailInput.value
     emailSzeleteles = regisztracioEmail.split("@")
 
-    regisztracioHiba.style.color = "red"
+    Hiba.style.color = "red"
 
     if (regisztracioNev == "" && regisztracioEmail == "") {
-        regisztracioHiba.innerHTML = "Nem adtál meg semmilyen adatot!"
+        Hiba.innerHTML = "Nem adtál meg semmilyen adatot!"
         return
     }
 
     if (regisztracioNev == "") {
-        regisztracioHiba.innerHTML = "Nem adtál meg felhasználó nevet!"
+        Hiba.innerHTML = "Nem adtál meg felhasználó nevet!"
         return
     }
 
     if (regisztracioEmail == "") {
-        regisztracioHiba.innerHTML = "Nem adtál meg email címet!"
+        Hiba.innerHTML = "Nem adtál meg email címet!"
         return
     }
 
     if (regisztracioNev.length < 8 || regisztracioNev.length >= 20) {
-        regisztracioHiba.innerHTML = "A név nem lehet 8 karakternél kevesebb vagy 20 karakternél több!"
+        Hiba.innerHTML = "A név nem lehet 8 karakternél kevesebb vagy 20 karakternél több!"
         return
     }
 
     if (/\s/.test(regisztracioNev)) {
-        regisztracioHiba.innerHTML = "A név nem tartalmazhat szóközt!"
+        Hiba.innerHTML = "A név nem tartalmazhat szóközt!"
         return
     }
 
@@ -176,36 +183,43 @@ function Regisztarcio() {
     {
         if(!(isNaN(regisztracioNev[i])))
         {
-            regisztracioHiba.innerHTML = "A név nem tartalmazhat számot!"
+            Hiba.innerHTML = "A név nem tartalmazhat számot!"
             return
         }
     }
 
     if (/[^\p{L}]/u.test(regisztracioNev)) {
-        regisztracioHiba.innerHTML = "A név nem tartalmazhat speciális karaktert!"
+        Hiba.innerHTML = "A név nem tartalmazhat speciális karaktert!"
         return
     }
 
     if (emailSzeleteles.length != 2) {
-        regisztracioHiba.innerHTML = "Nem megfelelő email formátum"
+        Hiba.innerHTML = "Nem megfelelő email formátum"
         return
     }
 
     if (emailSzeleteles[0].length < 3 || emailSzeleteles[0].length > 64 || emailSzeleteles[1].length > 253) {
-        regisztracioHiba.innerHTML = "Érvénytelen email cím hossza!"
+        Hiba.innerHTML = "Érvénytelen email cím hossza!"
         return
     }
 
     if (!/^[^.\s]+(\.[^.\s]+)+$/.test(emailSzeleteles[1])) {
-        regisztracioHiba.innerHTML = "Érvénytelen email cím végződés!"
+        Hiba.innerHTML = "Érvénytelen email cím végződés!"
         return
     }
 
     jatekos = regisztracioNev
+    localStorage.setItem(felhasznalokNeve[felhasznalokNeve.length+1],jatekos)
+
+    email = regisztracioEmail
+    localStorage.setItem(felhasznalokEmail[felhasznalokEmail+1],email)
+
     container.classList.remove("oldalszele")
-    regisztracioHiba.innerHTML = ""
+    Hiba.innerHTML = ""
     nevInput.value = ""
     emailInput.value = ""
+
+
     jatekterMegjelenes()
     ujrainditas()
 }
@@ -315,8 +329,8 @@ function jatekLeallitasa()
     jatekter.style.visibility = "hidden"
     jatekter.style.display = "none"
 
-    bejelentkezes.style.visibility = "visible"
-    bejelentkezes.style.display = "flex"
+    form.style.visibility = "visible"
+    form.style.display = "flex"
 
     container.classList.add("oldalszele")
 }
