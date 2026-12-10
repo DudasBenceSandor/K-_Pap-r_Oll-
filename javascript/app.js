@@ -1,5 +1,6 @@
-let felhasznalokNeve
-let felhasznalokEmail
+let felhasznalok
+let felhasznalokMentese
+let adat
 
 let container
 let form
@@ -38,8 +39,16 @@ let jatekos
 
 document.addEventListener("DOMContentLoaded", (event) =>{
 
-    felhasznalokNeve = []
-    felhasznalokEmail = []
+    felhasznalok = [{
+        name:"superadmin",
+        email: "superadmin@gmail.com"
+    }]
+
+    felhasznalokMentese = JSON.stringify(felhasznalok[0])
+
+    localStorage.setItem("adatok",felhasznalokMentese)
+    
+
 
     container = document.getElementById("container")
     container.classList.add("oldalszele")
@@ -209,10 +218,23 @@ function Regisztarcio() {
     }
 
     jatekos = regisztracioNev
-    localStorage.setItem(felhasznalokNeve[felhasznalokNeve.length+1],jatekos)
+    emailcim = regisztracioEmail
 
-    email = regisztracioEmail
-    localStorage.setItem(felhasznalokEmail[felhasznalokEmail+1],email)
+    adat = JSON.parse(localStorage.getItem('adatok'))
+    Array.parse(adat)
+
+    if(adat.includes(jatekos) || adat.includes(emailcim))
+    {
+        alert("Ez a jákos már regsztrálva van!")
+        return;
+    }
+    else
+    {
+        localStorage.setItem("adatok",JSON.stringify({
+            name:jatekos,
+            email:emailcim
+        }))
+    }
 
     container.classList.remove("oldalszele")
     Hiba.innerHTML = ""
