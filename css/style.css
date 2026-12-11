@@ -54,13 +54,27 @@ input {
     transition: border-color 0.3s;
 }
 
-input:focus {
+input:focus{
     border-color: #35A929;
+    text-align: center;
 }
 
-input[type="button"] {
+input[type="button"]{
     background-color: #35A929;
     color: white;
+    font-weight: bold;
+    border-color: #35A929;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#ValtasR > p, #ValtasB > p{
+    border-color: #35A929;
+    margin: 0 auto;
+}
+
+#ValtasR > p, #ValtasB > p{
+    color: #35A929;
     font-weight: bold;
     border-color: #35A929;
     cursor: pointer;
