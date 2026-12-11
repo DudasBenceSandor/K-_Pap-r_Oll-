@@ -1,5 +1,27 @@
 let felhasznalok
-let felhasznalokMentese
+let felhasznalokMentes
+
+function felhasznalokBetoltese()
+{
+    try
+    {
+        let lista = JSON.parse(localStorage.getItem("adatok"))
+        return Array.isArray(lista) ? lista : []
+    }
+    catch
+    {
+        return []
+    }
+}
+
+function felhasznalokMentese(lista)
+{
+    localStorage.setItem("adatok", JSON.stringify(lista))
+}
+
+let emailcim
+
+
 let adat
 
 let container
@@ -17,6 +39,9 @@ let Hiba
 let regisztracioNev
 let regisztracioEmail
 let emailSzeleteles
+
+let BejelentkezesNev
+let BejelentkezesEmail
 
 let jatekosKo
 let jatekosPapir
@@ -39,14 +64,6 @@ let jatekos
 
 document.addEventListener("DOMContentLoaded", (event) =>{
 
-    felhasznalok = [{
-        name:"superadmin",
-        email: "superadmin@gmail.com"
-    }]
-
-    felhasznalokMentese = JSON.stringify(felhasznalok[0])
-
-    localStorage.setItem("adatok",felhasznalokMentese)
     
 
 
@@ -75,6 +92,7 @@ document.addEventListener("DOMContentLoaded", (event) =>{
 
     Gomb = document.getElementById("Gomb")
     Gomb.value = "Bejentkezés"
+    Gomb.addEventListener("click", Bejelentkezes)
 
 
     jatekosKo = document.getElementById("jatekosKo")
@@ -107,7 +125,6 @@ document.addEventListener("DOMContentLoaded", (event) =>{
     jatekosOllo.addEventListener("click",jatek)
 
 })
-
 
 
 function ValtB()
@@ -220,21 +237,20 @@ function Regisztarcio() {
     jatekos = regisztracioNev
     emailcim = regisztracioEmail
 
-    adat = JSON.parse(localStorage.getItem('adatok'))
-    Array.parse(adat)
+    adat = felhasznalokBetoltese()
 
-    if(adat.includes(jatekos) || adat.includes(emailcim))
+    if(adat.some(elem => jatekos == elem.name) || adat.some(elem => emailcim == elem.email))
     {
-        alert("Ez a jákos már regsztrálva van!")
+        Hiba.innerHTML = "Ez a jákos már regsztrálva van!"
         return;
     }
-    else
-    {
-        localStorage.setItem("adatok",JSON.stringify({
-            name:jatekos,
-            email:emailcim
-        }))
-    }
+
+    adat.push({
+        name:jatekos,
+        email:emailcim
+    })
+
+    felhasznalokMentese(adat)
 
     container.classList.remove("oldalszele")
     Hiba.innerHTML = ""
@@ -248,7 +264,27 @@ function Regisztarcio() {
 
 function Bejelentkezes()
 {
+    BejelentkezesNev = nevInput.value
+    BejelentkezesEmail = emailInput.value
+    adat = felhasznalokBetoltese()
 
+    if(adat.some(elem => BejelentkezesNev == elem.name && BejelentkezesEmail == elem.email))
+    {
+        jatekos = BejelentkezesNev
+
+        container.classList.remove("oldalszele")
+        Hiba.innerHTML = ""
+        nevInput.value = ""
+        emailInput.value = ""
+
+        jatekterMegjelenes()
+        ujrainditas()
+    }
+    else
+    {
+        Hiba.style.color = "red"
+        Hiba.innerHTML = "A játékos nincs még regisztrálva"
+    }
 }
 
 function gombokLetiltasa()
