@@ -3,15 +3,8 @@ let felhasznalokMentes
 
 function felhasznalokBetoltese()
 {
-    try
-    {
-        let lista = JSON.parse(localStorage.getItem("adatok"))
-        return Array.isArray(lista) ? lista : []
-    }
-    catch
-    {
-        return []
-    }
+    const lista = JSON.parse(localStorage.getItem("adatok") ?? "[]");
+    return Array.isArray(lista) ? lista : [];
 }
 
 function felhasznalokMentese(lista)
