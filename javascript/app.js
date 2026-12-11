@@ -3,8 +3,8 @@ let felhasznalokMentes
 
 function felhasznalokBetoltese()
 {
-    const lista = JSON.parse(localStorage.getItem("adatok") ?? "[]");
-    return Array.isArray(lista) ? lista : [];
+    const lista = JSON.parse(localStorage.getItem("adatok") ?? "[]")
+    return Array.isArray(lista) ? lista : []
 }
 
 function felhasznalokMentese(lista)
@@ -259,9 +259,10 @@ function Bejelentkezes()
 {
     BejelentkezesNev = nevInput.value
     BejelentkezesEmail = emailInput.value
+    Hiba.style.color = "red"
     adat = felhasznalokBetoltese()
 
-    if(adat.some(elem => BejelentkezesNev == elem.name && BejelentkezesEmail == elem.email))
+    if(adat.some(elem => BejelentkezesNev == elem.name && BejelentkezesEmail == elem.email) && (BejelentkezesNev != "" && BejelentkezesEmail != ""))
     {
         jatekos = BejelentkezesNev
 
@@ -273,10 +274,28 @@ function Bejelentkezes()
         jatekterMegjelenes()
         ujrainditas()
     }
+    else if(BejelentkezesNev == "" && BejelentkezesEmail != "")
+    {
+        Hiba.innerHTML = "Nem adtál meg felhasználó nevet!"
+        return
+    }
+
+    else if(BejelentkezesNev != "" && BejelentkezesEmail == "")
+    {
+        Hiba.innerHTML = "Nem adtál meg email címet!"
+        return
+    }
+
+    else if(BejelentkezesNev == "" && BejelentkezesEmail == "")
+    {
+        Hiba.innerHTML = "Nem adtál meg semmilyen adatot!"
+        return
+    }
+    
     else
     {
-        Hiba.style.color = "red"
         Hiba.innerHTML = "A játékos nincs még regisztrálva"
+        return
     }
 }
 
