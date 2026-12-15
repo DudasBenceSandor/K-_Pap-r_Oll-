@@ -3,8 +3,19 @@ let felhasznalokMentes
 
 function felhasznalokBetoltese()
 {
-    const lista = JSON.parse(localStorage.getItem("adatok") ?? "[]")
-    return Array.isArray(lista) ? lista : []
+    superadmin = {
+        name:"superadmin",
+        email:"superadmin@gmail.com",
+        point:1
+    }
+
+    const adat = JSON.parse(localStorage.getItem("adatok") ?? "[]")
+
+    if(adat.some(d => d.name != "superadmin"))
+
+    return Array.isArray(adat) ? adat : []
+    return []
+
 }
 
 function felhasznalokMentese(lista)
@@ -167,64 +178,60 @@ function jatekterMegjelenes()
 function Regisztarcio() {
 
 
+    try
+    {
     regisztracioNev = nevInput.value
     regisztracioEmail = emailInput.value
     emailSzeleteles = regisztracioEmail.split("@")
 
     Hiba.style.color = "red"
 
+         
     if (regisztracioNev == "" && regisztracioEmail == "") {
-        Hiba.innerHTML = "Nem adtál meg semmilyen adatot!"
-        return
+        throw "Nem adtál meg semmilyen adatot!"
+
     }
 
     if (regisztracioNev == "") {
-        Hiba.innerHTML = "Nem adtál meg felhasználó nevet!"
-        return
+        throw "Nem adtál meg felhasználó nevet!"
     }
 
     if (regisztracioEmail == "") {
-        Hiba.innerHTML = "Nem adtál meg email címet!"
-        return
+        throw "Nem adtál meg email címet!"
     }
 
     if (regisztracioNev.length < 8 || regisztracioNev.length >= 20) {
-        Hiba.innerHTML = "A név nem lehet 8 karakternél kevesebb vagy 20 karakternél több!"
-        return
+        throw "A név nem lehet 8 karakternél kevesebb vagy 20 karakternél több!"
+
     }
 
     if (/\s/.test(regisztracioNev)) {
-        Hiba.innerHTML = "A név nem tartalmazhat szóközt!"
-        return
+        throw "A név nem tartalmazhat szóközt!"
     }
 
     for(let i = 0;i<regisztracioNev.length;i++)
     {
         if(!(isNaN(regisztracioNev[i])))
         {
-            Hiba.innerHTML = "A név nem tartalmazhat számot!"
-            return
+            throw "A név nem tartalmazhat számot!"
         }
     }
 
     if (/[^\p{L}]/u.test(regisztracioNev)) {
-        Hiba.innerHTML = "A név nem tartalmazhat speciális karaktert!"
-        return
+        throw "A név nem tartalmazhat speciális karaktert!"
     }
 
     if (emailSzeleteles.length != 2) {
-        Hiba.innerHTML = "Nem megfelelő email formátum"
-        return
+        throw "Nem megfelelő email formátum"
+
     }
 
     if (emailSzeleteles[0].length < 3 || emailSzeleteles[0].length > 64 || emailSzeleteles[1].length > 253) {
-        Hiba.innerHTML = "Érvénytelen email cím hossza!"
-        return
+        throw "Érvénytelen email cím hossza!"
     }
 
     if (!/^[^.\s]+(\.[^.\s]+)+$/.test(emailSzeleteles[1])) {
-        Hiba.innerHTML = "Érvénytelen email cím végződés!"
-        return
+        throw "Érvénytelen email cím végződés!"
     }
 
     jatekos = regisztracioNev
@@ -234,8 +241,7 @@ function Regisztarcio() {
 
     if(adat.some(elem => jatekos == elem.name) || adat.some(elem => emailcim == elem.email))
     {
-        Hiba.innerHTML = "Ez a jákos már regsztrálva van!"
-        return;
+        throw "Ez a jákos már regsztrálva van!"
     }
 
     adat.push({
@@ -250,9 +256,14 @@ function Regisztarcio() {
     nevInput.value = ""
     emailInput.value = ""
 
-
     jatekterMegjelenes()
     ujrainditas()
+    }
+    catch(error)
+    {
+        Hiba.innerHTML = error
+    }
+
 }
 
 function Bejelentkezes()
