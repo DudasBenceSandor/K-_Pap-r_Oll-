@@ -1,15 +1,14 @@
 let felhasznalok
 let felhasznalokMentes
 
+let adat
+
 function felhasznalokBetoltese()
 {
-
-
-    let adat = JSON.parse(localStorage.getItem("adatok") ?? "[]")
-
-    return Array.isArray(adat) ? adat : []
-    
+    const lista = JSON.parse(localStorage.getItem("adatok") ?? "[]")
+    return Array.isArray(lista) ? lista : []
 }
+
 
 
 function felhasznalokMentese(lista)
@@ -59,6 +58,11 @@ let ePont = 0
 
 let jatekos
 
+let ranglistaGomb
+let ranglista
+let ranglistaLista
+let ranglistaVissza
+
 document.addEventListener("DOMContentLoaded", (event) =>{
     
     superadminLetrehozasa()
@@ -79,6 +83,19 @@ document.addEventListener("DOMContentLoaded", (event) =>{
     }
 }
     
+    ranglista = document.getElementById("ranglista")
+
+    ranglistaGomb = document.getElementById("ranglistaGomb")
+
+    ranglistaLista = document.getElementById("ranglistaLista")
+
+    ranglistaVissza = document.getElementById("ranglistaVissza")
+
+    ranglista.style.display = "none"
+
+    ranglistaGomb.addEventListener("click", Rangsor)
+    ranglistaVissza.addEventListener("click", RangsorBezaras)
+
     container = document.getElementById("container")
     container.classList.add("oldalszele")
     form = document.getElementById("form")
@@ -342,18 +359,57 @@ function Ellenfelmegjelenik(szam)
             break
 
         default:
-
             break
 
     }
      
 }
 
+function Rangsor()
+{
+    console.log("Rangsor lefutott", ranglista, ranglistaLista)
+    jatekter.style.visibility = "hidden"
+    jatekter.style.display = "none"
+
+    ranglista.style.visibility = "visible"
+    ranglista.style.display = "flex"
+
+    adat = felhasznalokBetoltese()
+
+    const rendezett = adat.toSorted((a, b) =>
+        (b.pont ?? 0) - (a.pont ?? 0) || a.name.localeCompare(b.name)
+    )
+
+    ranglistaLista.innerHTML = ""
+
+    rendezett.slice(0, 10).forEach((elem, i) =>
+    {
+        const p = document.createElement("p")
+        const nev = document.createElement("span")
+        const pont = document.createElement("span")
+
+        nev.textContent = (i + 1) + ". " + elem.name
+        pont.textContent = (elem.pont ?? 0) + " pont"
+
+        p.append(nev, pont)
+        ranglistaLista.append(p)
+    })
+}
+
+function RangsorBezaras()
+{
+    ranglista.style.visibility = "hidden"
+    ranglista.style.display = "none"
+
+    jatekter.style.visibility = "visible"
+    jatekter.style.display = "flex"
+}
 
 function jatek()
 {
     let valasztott = Number(this.value)
     let Ellenfelvalaszott = Math.floor(Math.random()*3)
+
 
     Ellenfelmegjelenik(Ellenfelvalaszott)
 
@@ -381,12 +437,17 @@ function jatek()
 
 
     if (jPont == 10){
-        allas.innerHTML = jatekos+" Nyert!"
+        allas.innerHTML = jatekos + " Nyert!"
+        adat = felhasznalokBetoltese()
         hely = adat.findIndex(elem => elem.name === jatekos)
-        adat[hely].pont++
-        felhasznalokMentese(adat)
+        if (hely !== -1)
+        {
+            adat[hely].pont++
+            felhasznalokMentese(adat)
+        }
         gombokLetiltasa()
     }
+
     if (ePont == 10)
     {
         allas.innerHTML = "Gép Nyert!"

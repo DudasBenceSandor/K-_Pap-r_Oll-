@@ -6,6 +6,7 @@
 
 body {
     height: 100vh;
+    height: 100dvh;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -14,19 +15,23 @@ body {
     background-color: #f2f7f1;
     color: #222;
     text-align: center;
+    overflow-y: hidden;
 }
 
 #container {
     display: flex;
     height: 95%;
     width: 500px;
+    max-width: 100%;
     flex-direction: column;
     justify-content: center;
     align-items: center;
     background-color: white;
     border-radius: 10px;
     box-shadow: 5px 5px 10px #35A929;
+    overflow: hidden;
 }
+
 .oldalszele
 {
     width: 100%;
@@ -37,7 +42,7 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: stretch;
-    min-height: 100vh;
+    height: 100%;
     width: 20%;
     min-width: 250px;
     margin: 0 auto;
@@ -56,7 +61,6 @@ input {
 
 input:focus{
     border-color: #35A929;
-    text-align: center;
 }
 
 input[type="button"]{
@@ -68,9 +72,8 @@ input[type="button"]{
     transition: background-color 0.3s;
 }
 
-#ValtasR > p, #ValtasB > p{
-    border-color: #35A929;
-    margin: 0 auto;
+input[type="button"]:hover {
+    background-color: #2b8a21;
 }
 
 #ValtasR > p, #ValtasB > p{
@@ -79,10 +82,7 @@ input[type="button"]{
     border-color: #35A929;
     cursor: pointer;
     transition: background-color 0.3s;
-}
-
-input[type="button"]:hover {
-    background-color: #2b8a21;
+    margin: 0 auto;
 }
 
 #jatekter {
@@ -90,18 +90,52 @@ input[type="button"]:hover {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 20px;
-    min-height: 100vh;
+    gap: clamp(6px, 1.5vh, 15px);
+    height: 100%;
     width: 100%;
-    padding: 20px;
-    padding-bottom: 0;
+    padding: 10px;
     text-align: center;
+}
+
+/* ---------- Ranglista ---------- */
+
+#ranglista {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(6px, 1.5vh, 20px);
+    height: 100%;
+    width: 100%;
+    padding: 10px;
+}
+
+#ranglistaLista {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    overflow-y: auto;
+}
+
+#ranglistaLista p {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+#ranglista > input[type="button"] {
+    padding: clamp(5px, 1.2vh, 10px) 30px;
 }
 
 h1 {
     color: #35A929;
-    font-size: 2.1rem;
-    font-weight: bolder;
+    font-family: Arial, sans-serif;
+    font-size: clamp(1.3rem, 4vh, 2.1rem);
+    font-weight: 800;
+}
+
+h2 {
+    font-size: clamp(1rem, 2.6vh, 1.5rem);
 }
 
 #jatekos, #ellenfel {
@@ -109,7 +143,7 @@ h1 {
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 15px;
+    gap: clamp(6px, 1.5vh, 15px);
     width: 100%;
     margin: 0 auto;
     background-color: white;
@@ -126,9 +160,17 @@ h1 {
 }
 
 img {
-    width: 100px;
+    width: clamp(55px, 11vh, 100px);
+    height: clamp(55px, 11vh, 100px);
+    object-fit: contain;
     display: block;
     margin: 0 auto;
+}
+
+/* az ellenfél képe ne jelenjen meg indításkor (üres src) */
+#ellenfelImg:not([src]),
+#ellenfelImg[src=""] {
+    visibility: hidden;
 }
 
 #jatekos > a > img {
@@ -151,39 +193,29 @@ img {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 10px;
+    gap: clamp(2px, 1vh, 10px);
     font-size: 1.1rem;
 }
+
 #allas{
     font-family: Arial, sans-serif;
-    font-size: 2.1rem;
+    font-size: clamp(1.3rem, 3.8vh, 2.1rem);
     font-weight: 800;
-}
-h1{
-    font-family: Arial, sans-serif;
-    font-size: 2.1rem;
-    font-weight: 800;
+    min-height: 1.2em;
 }
 
-#jatekosPont {
-    color: #35A929;
-}
-#jP{
-    color: red;
-    text-shadow: 0px 1px 2px red;
-}
-#eP{
-    color: red;
-    text-shadow: 0px 1px 2px red;
-}
-
-
+#jatekosPont,
 #ellenfelPont {
     color: #35A929;
 }
 
+#jP, #eP {
+    color: red;
+    text-shadow: 0px 1px 2px red;
+}
+
 #jatekter > input[type="button"] {
-    padding: 10px 30px;
+    padding: clamp(5px, 1.2vh, 10px) 30px;
 }
 
 .rejtett {
@@ -195,15 +227,7 @@ h1{
         width: 80%;
     }
 
-    img {
-        width: 90px;
-    }
-
     h1 {
-        font-size: 1.2rem;
+        font-size: clamp(1.1rem, 3.5vh, 1.2rem);
     }
-}
-
-body{
-    overflow-y: hidden;
 }
