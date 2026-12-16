@@ -1,17 +1,25 @@
+import linq from './linq.js-4.0.3/linq.min.js';
+console.log(Object.keys(linq))
+
+
 let felhasznalok
 let felhasznalokMentes
 
 function felhasznalokBetoltese()
 {
-    superadmin = {
+
+
+    const adat = JSON.parse(localStorage.getItem("adatok") ?? "[]")
+
+    if(adat.some(d => d.name != "superadmin" &&  d.email != "superadmin@gmail.com"))
+    {
+        let superadmin = {
         name:"superadmin",
         email:"superadmin@gmail.com",
         point:1
     }
-
-    const adat = JSON.parse(localStorage.getItem("adatok") ?? "[]")
-
-    if(adat.some(d => d.name != "superadmin"))
+        adat.push(superadmin)
+    }
 
     return Array.isArray(adat) ? adat : []
     return []
@@ -372,6 +380,8 @@ function jatek()
 
 
     if (jPont == 10){
+        
+        adat.whe
         allas.innerHTML = jatekos+" Nyert!"
         gombokLetiltasa()
     }
