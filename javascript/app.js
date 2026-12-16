@@ -1,7 +1,3 @@
-import linq from './linq.js-4.0.3/linq.min.js';
-console.log(Object.keys(linq))
-
-
 let felhasznalok
 let felhasznalokMentes
 
@@ -9,22 +5,12 @@ function felhasznalokBetoltese()
 {
 
 
-    const adat = JSON.parse(localStorage.getItem("adatok") ?? "[]")
-
-    if(adat.some(d => d.name != "superadmin" &&  d.email != "superadmin@gmail.com"))
-    {
-        let superadmin = {
-        name:"superadmin",
-        email:"superadmin@gmail.com",
-        point:1
-    }
-        adat.push(superadmin)
-    }
+    let adat = JSON.parse(localStorage.getItem("adatok") ?? "[]")
 
     return Array.isArray(adat) ? adat : []
-    return []
-
+    
 }
+
 
 function felhasznalokMentese(lista)
 {
@@ -32,9 +18,6 @@ function felhasznalokMentese(lista)
 }
 
 let emailcim
-
-
-let adat
 
 let container
 let form
@@ -69,21 +52,38 @@ let ellenfelPont
 let eP
 let allas
 
+let hely
+
 let jPont = 0
 let ePont = 0
 
 let jatekos
 
 document.addEventListener("DOMContentLoaded", (event) =>{
-
     
+    superadminLetrehozasa()
 
+    function superadminLetrehozasa(){
+{
+    adat = felhasznalokBetoltese()
 
+    if (!adat.some(elem => elem.name === "superadmin"))
+    {
+        adat.push({
+            name: "superadmin",
+            email: "superadmin@gmail.com",
+            pont: 0 
+        })
+        felhasznalokMentese(adat)
+    }
+    }
+}
+    
     container = document.getElementById("container")
     container.classList.add("oldalszele")
     form = document.getElementById("form")
     jatekter = document.getElementById("jatekter")
-
+    
     ValtasR = document.getElementById("ValtasR")
 
     ValtasB = document.getElementById("ValtasB")
@@ -254,7 +254,8 @@ function Regisztarcio() {
 
     adat.push({
         name:jatekos,
-        email:emailcim
+        email:emailcim,
+        pont:0
     })
 
     felhasznalokMentese(adat)
@@ -380,9 +381,10 @@ function jatek()
 
 
     if (jPont == 10){
-        
-        adat.whe
         allas.innerHTML = jatekos+" Nyert!"
+        hely = adat.findIndex(elem => elem.name === jatekos)
+        adat[hely].pont++
+        felhasznalokMentese(adat)
         gombokLetiltasa()
     }
     if (ePont == 10)
