@@ -299,40 +299,46 @@ function Bejelentkezes()
     Hiba.style.color = "red"
     adat = felhasznalokBetoltese()
 
-    if(adat.some(elem => BejelentkezesNev == elem.name && BejelentkezesEmail == elem.email) && (BejelentkezesNev != "" && BejelentkezesEmail != ""))
+    try
     {
-        jatekos = BejelentkezesNev
+        if(adat.some(elem => BejelentkezesNev == elem.name && BejelentkezesEmail == elem.email) && (BejelentkezesNev != "" && BejelentkezesEmail != ""))
+        {
+            jatekos = BejelentkezesNev
 
-        container.classList.remove("oldalszele")
-        Hiba.innerHTML = ""
-        nevInput.value = ""
-        emailInput.value = ""
+            container.classList.remove("oldalszele")
+            Hiba.innerHTML = ""
+            nevInput.value = ""
+            emailInput.value = ""
 
-        jatekterMegjelenes()
-        ujrainditas()
-    }
-    else if(BejelentkezesNev == "" && BejelentkezesEmail != "")
-    {
-        Hiba.innerHTML = "Nem adtál meg felhasználó nevet!"
-        return
-    }
+            jatekterMegjelenes()
+            ujrainditas()
+        }
+        else if(BejelentkezesNev == "" && BejelentkezesEmail != "")
+        {
+            throw "Nem adtál meg felhasználó nevet!"
+             
+        }
 
-    else if(BejelentkezesNev != "" && BejelentkezesEmail == "")
-    {
-        Hiba.innerHTML = "Nem adtál meg email címet!"
-        return
-    }
+        else if(BejelentkezesNev != "" && BejelentkezesEmail == "")
+        {
+            throw  "Nem adtál meg email címet!"
+        }
 
-    else if(BejelentkezesNev == "" && BejelentkezesEmail == "")
-    {
-        Hiba.innerHTML = "Nem adtál meg semmilyen adatot!"
-        return
+        else if(BejelentkezesNev == "" && BejelentkezesEmail == "")
+        {
+            throw "Nem adtál meg semmilyen adatot!"
+
+        }
+        
+        else
+        {
+            throw "A játékos nincs még regisztrálva"
+
+        }
     }
-    
-    else
+    catch(error)
     {
-        Hiba.innerHTML = "A játékos nincs még regisztrálva"
-        return
+            Hiba.innerHTML = error
     }
 }
 
